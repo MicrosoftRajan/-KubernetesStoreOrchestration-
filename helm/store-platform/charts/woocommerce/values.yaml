@@ -1,0 +1,34 @@
+replicaCount: 1
+
+image:
+  repository: wordpress
+  tag: 6.4.3-apache
+  pullPolicy: IfNotPresent
+
+mariadb:
+  image:
+    repository: mariadb
+    tag: 10.11
+    pullPolicy: IfNotPresent
+  auth:
+    database: wordpress
+    username: bn_wordpress
+    password: "" # To be generated or passed
+    rootPassword: "" # To be generated or passed
+
+persistence:
+  enabled: true
+  wordpressSize: 1Gi
+  mariadbSize: 1Gi
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations: {}
+  host: "localhost"
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources: {}

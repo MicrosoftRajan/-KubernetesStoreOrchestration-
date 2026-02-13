@@ -1,0 +1,5 @@
+# values-local.yaml
+ingress:
+  host: "store.local"
+persistence:
+  size: 1Gi
